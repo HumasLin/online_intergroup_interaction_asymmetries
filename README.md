@@ -1,10 +1,10 @@
 # Online Intergroup Interaction Asymmetries
 
-**Replication code for a study of racialized/ethnicized sociolects and interaction dynamics in online discussions.**
+Replication code for our study titled *Online Intergroup Discourse Asymmetries: Effects of Sociolect Use on Discourse Initiation, Termination, and Linguistic Accommodation in Online Discussions*
 
-This project examines how the use of racialized/ethnicized sociolects is associated with **who enters a discussion, whose conversations continue, and how participants accommodate one another's language** on Reddit. It combines human judgments of sociolect-related cues with observational analyses of discussion threads.
+This project examines how the use of sociolects is associated with **who enters a discussion, whose conversations continue, and how participants accommodate one another's language** on Reddit. It combines human judgments of sociolect-related cues with observational analyses of discussion threads.
 
-This repository is a **reduced replication package** covering the main manuscript models **M1–M4 (a/b specifications)** and **Figure 1 (H3: linguistic accommodation)**. It is designed both to reproduce these analyses and to make their implementation easier to inspect or adapt. It is **not** a complete archive of every manuscript and supplemental analysis; see [Scope and limitations](#scope-and-limitations).
+This repository is a **replication package** covering the main manuscript models **M1–M4 (a/b specifications)** and **Figure 1 (H3: linguistic accommodation)**. It is designed both to reproduce these analyses and to make their implementation easier to inspect or adapt. It is **not** a complete archive of every manuscript and supplemental analysis; see [Scope and limitations](#scope-and-limitations).
 
 ## Analyses included
 
@@ -16,7 +16,7 @@ This repository is a **reduced replication package** covering the main manuscrip
 | **M4a / M4b** | Discourse termination (H2b) | Controlled logistic mixed models | `M4a_summary.csv`, `M4b_summary.csv` |
 | **Figure 1** | Linguistic accommodation and directional asymmetries (H3) | Whole-thread bootstrap and REML pooling | Figure exports and `H3_report.csv` |
 
-For each model pair, specification **a** uses a binary sociolect indicator; specification **b** distinguishes African American, Hispanic, and Other sociolect categories. These are **language-based analytical classifications**, not verified identities of individual Reddit users. `Other` is a relabeling of a historical category in the analysis files, **not** a reclassification of observations.
+For each model pair, specification **a** uses a binary sociolect indicator; specification **b** distinguishes African American, Hispanic, and Other sociolect categories. These are **language-based analytical classifications**, not verified identities of individual Reddit users.
 
 ## Repository structure
 
@@ -42,9 +42,9 @@ For each model pair, specification **a** uses a binary sociolect indicator; spec
 
 ## Data requirements
 
-The two human-rating CSVs and `liwc_columns.txt` are supplied in the repository. The **Reddit discussion dataset is not bundled**. Place the appropriately prepared dataset at `data/sociolect_data.parquet`, or specify another location with `--data`.
+The two human-rating CSVs, the Reddit discussion dataset, and `liwc_columns.txt` are supplied in the repository.
 
-The original production dataset used by this pipeline contains **1,976,149 rows across 50 subreddits**. It must include thread and reply identifiers, sociolect indicators, discourse initiation/termination variables, and the **114 LIWC features** in the order recorded in `data/liwc_columns.txt`. The validation script checks the expected schema and category names. The code does **not** reconstruct the Reddit dataset or its linguistic labels from raw Reddit content.
+The Reddit discussion dataset used by this pipeline contains **1,976,149 rows across 50 subreddits**. It includes thread and reply identifiers, sociolect indicators, discourse initiation/termination variables, and the **114 LIWC features** in the order recorded in `data/liwc_columns.txt`. The validation script checks the expected schema and category names. The code does **not** reconstruct the Reddit dataset or its linguistic labels from raw Reddit content.
 
 Use only data you are authorized to access and share. If substituting your own dataset, review the variable definitions and model assumptions before interpreting results.
 
@@ -145,7 +145,7 @@ python test_pipeline.py \
   --check-results results
 ```
 
-**Important:** passing a smoke test or output check establishes that the code runs and produces structurally valid files; it **does not establish numerical agreement with the published manuscript**. Check model convergence, Hessian diagnostics, estimates, confidence intervals, and Figure 1 against the final reported results before claiming replication.
+**Important:** passing a smoke test or output check establishes that the code runs and produces structurally valid files; it **does not establish numerical agreement with the published manuscript**. Check estimates, confidence intervals, and Figure 1 against the final reported results before claiming replication.
 
 ## Reusing the code
 

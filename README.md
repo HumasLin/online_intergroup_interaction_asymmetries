@@ -42,9 +42,13 @@ For each model pair, specification **a** uses a binary sociolect indicator; spec
 
 ## Data requirements
 
-The two human-rating CSVs, the Reddit discussion dataset, and `liwc_columns.txt` are supplied in the repository.
+The two human-rating CSVs and `liwc_columns.txt` are included in the repository. The **Reddit discussion dataset is hosted separately on Google Drive**, not in this GitHub repository.
 
-The Reddit discussion dataset used by this pipeline contains **1,976,149 rows across 50 subreddits**. It includes thread and reply identifiers, sociolect indicators, discourse initiation/termination variables, and the **114 LIWC features** in the order recorded in `data/liwc_columns.txt`. The validation script checks the expected schema and category names. The code does **not** reconstruct the Reddit dataset or its linguistic labels from raw Reddit content.
+**Download the dataset from Google Drive:** https://drive.google.com/file/d/1sBwERM1xLiZ97Kd9mNlH7WCR71WKFMcU/view?usp=sharing
+
+Download the file as `sociolect_data.parquet`, then place it in the repository's `data/` directory:
+
+The Reddit discussion dataset used by this pipeline contains **1,976,149 rows across 50 subreddits**. It must include thread and reply identifiers, sociolect indicators, discourse initiation/termination variables, and the **114 LIWC features** in the order recorded in `data/liwc_columns.txt`. The validation script checks the expected schema and category names. The code does **not** reconstruct the Reddit dataset or its linguistic labels from raw Reddit content.
 
 Use only data you are authorized to access and share. If substituting your own dataset, review the variable definitions and model assumptions before interpreting results.
 

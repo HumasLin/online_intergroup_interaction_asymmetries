@@ -1,0 +1,15 @@
+# Create using --prefix "$PWD/.conda" from the repository root.
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy
+  - pandas
+  - scipy
+  - pyarrow
+  - matplotlib
+  - statsmodels
+  - r-base=4.4
+  - r-glmmtmb
+  - r-arrow
+  - r-dplyr
